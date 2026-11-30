@@ -147,7 +147,8 @@ class OrderTotal extends Value
     }
 
     /**
-     * Get the configured value of the other limit, from the default scope when it is saved as inherited
+     * Get the configured value of the other limit, from the default scope when it is saved as inherited,
+     * or none when it is restored to the system value
      *
      * @param string $sibling
      * @return mixed
@@ -157,10 +158,13 @@ class OrderTotal extends Value
         $scopeType = $this->resolveScopeType();
         $scopeId = (int) $this->getScopeId();
         $groups = (array) $this->getData('groups');
+        $isSiblingInherited = !empty($groups[$this->getData('group_id')]['fields'][$sibling]['inherit']);
 
-        if ($scopeType === ScopeInterface::SCOPE_WEBSITES
-            && !empty($groups[$this->getData('group_id')]['fields'][$sibling]['inherit'])
-        ) {
+        if ($isSiblingInherited && $scopeType === ScopeConfigInterface::SCOPE_TYPE_DEFAULT) {
+            return null;
+        }
+
+        if ($isSiblingInherited && $scopeType === ScopeInterface::SCOPE_WEBSITES) {
             $scopeType = ScopeConfigInterface::SCOPE_TYPE_DEFAULT;
             $scopeId = 0;
         }
