@@ -18,7 +18,16 @@ use Magento\Sales\Api\OrderRepositoryInterface;
 use Magento\Sales\Model\Order;
 use Magento\Store\Model\StoreManagerInterface;
 use Payplug\Payments\Gateway\Config\Amex as AmexConfig;
+use Payplug\Payments\Gateway\Config\Bancontact as BancontactConfig;
+use Payplug\Payments\Gateway\Config\Bizum as BizumConfig;
+use Payplug\Payments\Gateway\Config\Ideal as IdealConfig;
+use Payplug\Payments\Gateway\Config\Mybank as MybankConfig;
+use Payplug\Payments\Gateway\Config\Oney as OneyConfig;
+use Payplug\Payments\Gateway\Config\OneyWithoutFees as OneyWithoutFeesConfig;
+use Payplug\Payments\Gateway\Config\Satispay as SatispayConfig;
+use Payplug\Payments\Gateway\Config\Scalapay as ScalapayConfig;
 use Payplug\Payments\Gateway\Config\Standard as StandardConfig;
+use Payplug\Payments\Gateway\Config\Wero as WeroConfig;
 use Payplug\Payments\Helper\Config as PayplugConfigHelper;
 use Payplug\Payments\Helper\Data as PayplugDataHelper;
 use Payplug\Payments\Logger\Logger as PayplugLogger;
@@ -27,6 +36,20 @@ use Throwable;
 
 class RestoreQuoteOnCheckoutReturn implements ObserverInterface
 {
+    private const REDIRECT_METHODS = [
+        AmexConfig::METHOD_CODE,
+        BancontactConfig::METHOD_CODE,
+        BizumConfig::METHOD_CODE,
+        IdealConfig::METHOD_CODE,
+        MybankConfig::METHOD_CODE,
+        OneyConfig::METHOD_CODE,
+        OneyWithoutFeesConfig::METHOD_CODE,
+        SatispayConfig::METHOD_CODE,
+        ScalapayConfig::METHOD_CODE,
+        StandardConfig::METHOD_CODE,
+        WeroConfig::METHOD_CODE,
+    ];
+
     /**
      * @param CheckoutSession $checkoutSession
      * @param OrderRepositoryInterface $orderRepository
@@ -48,7 +71,7 @@ class RestoreQuoteOnCheckoutReturn implements ObserverInterface
     }
 
     /**
-     * Cancel the order and restore the quote when the customer goes back to the checkout before submitting any card
+     * Cancel the order and restore the quote when the customer goes back to the checkout before paying
      *
      * @param Observer $observer
      * @return void
@@ -76,12 +99,12 @@ class RestoreQuoteOnCheckoutReturn implements ObserverInterface
             return;
         }
 
-        $paymentMethod = $order->getPayment()?->getMethod();
-        $isAmexPayment = $paymentMethod === AmexConfig::METHOD_CODE;
-        $isHostedStandardPayment = $paymentMethod === StandardConfig::METHOD_CODE
-            && $this->payplugConfigHelper->isIntegrated() === false;
+        $paymentMethod = (string)$order->getPayment()?->getMethod();
+        $isRedirectPayment = in_array($paymentMethod, self::REDIRECT_METHODS, true);
+        $isIntegratedStandardPayment = $paymentMethod === StandardConfig::METHOD_CODE
+            && $this->payplugConfigHelper->isIntegrated() === true;
 
-        if ($isAmexPayment === false && $isHostedStandardPayment === false) {
+        if ($isRedirectPayment === false || $isIntegratedStandardPayment === true) {
             return;
         }
 
