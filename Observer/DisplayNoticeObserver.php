@@ -41,7 +41,7 @@ class DisplayNoticeObserver implements ObserverInterface
             if ($currentRoute == 'payplug_payments') {
                 $message = "Information : for specific payments methods please note that Payplug recommends to unable ";
                 $message .= "‘Use Default’ configuration as permissions to these payments methods are different for ";
-                $message .= "eachPayplug account.";
+                $message .= "each Payplug account.";
 
                 $this->messageManager->addNoticeMessage(__($message));
             }
