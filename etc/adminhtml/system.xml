@@ -27,7 +27,7 @@
                     <source_model>Payplug\Payments\Model\Config\Source\PaymentPage</source_model>
                     <comment>The Embedded Payment display is only compatible with a standardized checkout page that meets the Magento guidelines. Some checkout customizations will not allow the feature to work (changing the “Place order” button, etc.).</comment>
                 </field>
-                <field id="apm_filtering_mode" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="apm_filtering_mode" translate="label tooltip" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>APM Display and Data Logic</label>
                     <source_model>Payplug\Payments\Model\Config\Source\ApmFilteringMode</source_model>
                     <tooltip><![CDATA[<strong>Filter by Shipping Address (Recommended):</strong> The customer only sees the payment methods available for their shipping country. The transaction metadata is based on this same address.<br><br><strong>Validate by Billing Address:</strong> The customer sees all payment methods. The payment is blocked with an error if their final billing country is not compatible. The submitted metadata is always accurate.]]></tooltip>
@@ -76,7 +76,7 @@
                 <field id="can_use_wero"/>
                 <field id="can_use_scalapay"/>
             </group>
-            <group id="auth" translate="label" type="text comment" sortOrder="20" showInDefault="1" showInWebsite="1">
+            <group id="auth" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1">
                 <label>PayPlug Payments - Standard Auth</label>
                 <frontend_model>Payplug\Payments\Block\Adminhtml\Config\Login</frontend_model>
                 <field id="info" translate="label" type="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
@@ -103,7 +103,7 @@
                     <frontend_model>Payplug\Payments\Block\Adminhtml\Config\Field\Logout</frontend_model>
                 </field>
             </group>
-            <group id="oauth2" translate="label" type="text comment" sortOrder="30" showInDefault="1" showInWebsite="1">
+            <group id="oauth2" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1">
                 <label>PayPlug Payments - Oauth2</label>
                 <comment>Already activated our new secure authentication? Simply connect your Payplug account above to continue.</comment>
                 <field id="login_btn" translate="label comment" type="button" sortOrder="10" showInDefault="1" showInWebsite="1">
@@ -121,7 +121,7 @@
                 <field id="client_data"/>
                 <field id="access_token_data"/>
             </group>
-            <group id="hostedfields" translate="label" type="text comment" sortOrder="40" showInDefault="1" showInWebsite="1">
+            <group id="hostedfields" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1">
                 <frontend_model>Payplug\Payments\Block\Adminhtml\Config\HostedFields</frontend_model>
                 <label>PayPlug Payments - Hosted Fields Advanced</label>
                 <field id="active" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" canRestore="1">
@@ -174,7 +174,7 @@
                     <label>One-click payment</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="payment_action" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="payment_action" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
                     <label>Credit Card Payment Mode</label>
                     <source_model>Payplug\Payments\Model\Config\Source\AuthorizationType</source_model>
                     <comment><![CDATA[<span style="color:green;">Authorization & Capture</span> mean that the order is captured automatically as soon as it is authorized.</br><span style="color:blue;">Authorization only</span> mean that the order require your approval to be captured even after authorization.]]></comment>
@@ -240,7 +240,6 @@
                 <field id="count" translate="label" type="radios" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
                     <label>Number of installments</label>
                     <source_model>Payplug\Payments\Model\Config\Source\InstallmentPlanCount</source_model>
-                    <comment>Installments explanation</comment>
                 </field>
                 <field id="threshold" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
                     <label>Enable this option from</label>

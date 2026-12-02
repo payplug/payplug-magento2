@@ -554,9 +554,8 @@ class PaymentConfigObserver implements ObserverInterface
             'bancontact',
             __(
                 'You do not have access to this feature yet. ' .
-                'To activate Bancontact, please fill in the following form: %1 (%2)',
-                'https://support.payplug.com/hc/fr/requests/new?ticket_form_id=4583813991452',
-                'support@payplug.com'
+                'To activate Bancontact, please fill in the following form: ' .
+                'https://support.payplug.com/hc/en-gb/requests/new?ticket_form_id=4583813991452'
             ),
             __(
                 'Bancontact is unavailable in TEST mode. ' .
