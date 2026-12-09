@@ -4,7 +4,7 @@
 
 ### Pre-requirements
 
-- Adobe Commerce / Magento Open Source **2.4.1 – 2.4.9**
+- Adobe Commerce / Magento Open Source **2.4.4 – 2.4.9**
 - PHP **8.1 – 8.5**
 - PHP extension **openssl** (required)
 
@@ -12,7 +12,7 @@
 
 The Magento Back Office extension installer (Web Setup Wizard / Component Manager) was
 deprecated in Magento 2.3.6 and removed in Magento 2.4.0, so it is not available on the
-supported versions (2.4.1 – 2.4.9). Install the module via Composer instead (see below).
+supported versions (2.4.4 – 2.4.9). Install the module via Composer instead (see below).
 
 For reference, Adobe's guide on managing third-party extensions is available at
 [https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/tutorials/extensions](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/tutorials/extensions)
