@@ -23,6 +23,7 @@ class SynchronizeAccountData
     public const LAST_UPDATE_FIELD = 'account_last_update';
     public const ONEY_MERCHANT_GUID_FIELD = 'oney_merchant_guid';
     public const ONEY_BUSINESS_CODES_FIELD = 'oney_business_codes';
+    public const SCALAPAY_MERCHANT_TOKEN_FIELD = 'scalapay_merchant_token';
 
     private const PERMISSIONS = [
         'use_live_mode',
@@ -287,6 +288,11 @@ class SynchronizeAccountData
                 $this->processAmounts($jsonAnswer['payment_methods'][$method]['max_amounts'] ?? [])
             );
         }
+
+        $this->saveConfig(
+            self::SCALAPAY_MERCHANT_TOKEN_FIELD,
+            trim((string) ($jsonAnswer['payment_methods']['scalapay']['merchant_token'] ?? ''))
+        );
 
         foreach ($permissions as $permission) {
             $this->saveConfig($permission, (int) ($jsonAnswer['permissions'][$permission] ?? 0));

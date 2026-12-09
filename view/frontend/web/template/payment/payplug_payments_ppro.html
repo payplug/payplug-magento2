@@ -38,6 +38,10 @@
            data-bind="text: pproDisabledMessage(), attr: {'data-error-type': pproErrorType()}"></p>
         <!-- /ko -->
 
+        <!-- ko if: widgetTemplate -->
+        <!-- ko template: widgetTemplate --><!-- /ko -->
+        <!-- /ko -->
+
         <!-- ko foreach: getRegion('messages') -->
         <!-- ko template: getTemplate() --><!-- /ko -->
         <!--/ko-->

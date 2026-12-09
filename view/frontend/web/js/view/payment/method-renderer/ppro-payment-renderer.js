@@ -18,7 +18,8 @@ define([
 
     return Component.extend({
         defaults: {
-            template: 'Payplug_Payments/payment/payplug_payments_ppro'
+            template: 'Payplug_Payments/payment/payplug_payments_ppro',
+            widgetTemplate: ''
         },
         redirectAfterPlaceOrder: false,
         isLoading: false,
