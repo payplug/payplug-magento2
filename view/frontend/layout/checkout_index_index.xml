@@ -15,6 +15,14 @@
                 </arguments>
             </block>
         </referenceBlock>
+        <referenceContainer name="before.body.end">
+            <block name="payplug-payments-checkout-scalapay-widget-script" template="Payplug_Payments::scalapay/widget-script.phtml">
+                <arguments>
+                    <argument name="page" xsi:type="string">checkout</argument>
+                    <argument name="scalapay_view_model" xsi:type="object">Payplug\Payments\ViewModel\Scalapay</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
         <referenceBlock name="checkout.root">
             <arguments>
                 <argument name="jsLayout" xsi:type="array">

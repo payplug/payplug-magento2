@@ -16,6 +16,7 @@
                 <value id="payplug-cdn" type="host">cdn.payplug.com</value>
                 <value id="dalenys-js" type="host">js.dalenys.com</value>
                 <value id="oney-all" type="host">*.oney.io</value>
+                <value id="scalapay-cdn" type="host">cdn.scalapay.com</value>
             </values>
         </policy>
         <policy id="style-src">
@@ -28,6 +29,8 @@
             <values>
                 <value id="oney-all" type="host">*.oney.io</value>
                 <value id="oney-widget-uat" type="host">widget-marketing-ws-uat.azurewebsites.net</value>
+                <value id="scalapay-cdn" type="host">cdn.scalapay.com</value>
+                <value id="scalapay-cdn-integration" type="host">cdn.integration.scalapay.com</value>
             </values>
         </policy>
         <policy id="frame-src">

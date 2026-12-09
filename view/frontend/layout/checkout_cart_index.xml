@@ -24,6 +24,12 @@
                     </arguments>
                 </block>
             </block>
+            <block name="payplug-payments-cart-scalapay-widget" template="Payplug_Payments::scalapay/widget.phtml" after="payplug-payments-product-oney-wrapper">
+                <arguments>
+                    <argument name="page" xsi:type="string">cart</argument>
+                    <argument name="scalapay_view_model" xsi:type="object">Payplug\Payments\ViewModel\Scalapay</argument>
+                </arguments>
+            </block>
         </referenceContainer>
 
         <referenceContainer name="checkout.cart.methods">

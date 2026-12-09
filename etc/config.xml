@@ -371,6 +371,12 @@
                 <can_refund>1</can_refund>
                 <can_use_checkout>1</can_use_checkout>
                 <can_use_internal>0</can_use_internal>
+                <widget_product_enabled>1</widget_product_enabled>
+                <widget_product_amount_selector><![CDATA[.product-info-main .price-box [data-price-type="finalPrice"] .price]]></widget_product_amount_selector>
+                <widget_cart_enabled>1</widget_cart_enabled>
+                <widget_cart_amount_selector><![CDATA[.cart-totals .grand.totals:not(.excl) .price]]></widget_cart_amount_selector>
+                <widget_checkout_enabled>1</widget_checkout_enabled>
+                <widget_checkout_amount_selector><![CDATA[.opc-block-summary .grand.totals:not(.excl) .price]]></widget_checkout_amount_selector>
             </payplug_payments_scalapay>
         </payment>
         <payplug_payments>
