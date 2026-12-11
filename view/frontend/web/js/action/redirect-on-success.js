@@ -12,7 +12,7 @@ define(
         'use strict';
 
         return {
-            redirectUrl: 'payplug_payments/payment/standard',
+            redirectUrl: window.PAYPLUG_ROUTES.paymentStandard,
 
             /**
              * Provide redirect to page
