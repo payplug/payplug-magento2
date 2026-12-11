@@ -14,20 +14,20 @@
             <resource>Payplug_Payments::general</resource>
             <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - General configuration</label>
-                <field id="account_refresh" translate="label" type="button" sortOrder="1000" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="account_refresh" translate="label" type="button" sortOrder="1000" showInDefault="1" showInWebsite="1">
                     <label>Account information</label>
                     <frontend_model>Payplug\Payments\Block\Adminhtml\Config\Field\RefreshAccount</frontend_model>
                 </field>
-                <field id="environmentmode" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="environmentmode" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1">
                     <label>Mode</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Mode</source_model>
                 </field>
-                <field id="payment_page" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="payment_page" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1">
                     <label>Payment Page</label>
                     <source_model>Payplug\Payments\Model\Config\Source\PaymentPage</source_model>
                     <comment>The Embedded Payment display is only compatible with a standardized checkout page that meets the Magento guidelines. Some checkout customizations will not allow the feature to work (changing the “Place order” button, etc.).</comment>
                 </field>
-                <field id="apm_filtering_mode" translate="label tooltip" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="apm_filtering_mode" translate="label tooltip" type="select" sortOrder="50" showInDefault="1" showInWebsite="1">
                     <label>APM Display and Data Logic</label>
                     <source_model>Payplug\Payments\Model\Config\Source\ApmFilteringMode</source_model>
                     <tooltip><![CDATA[<strong>Filter by Shipping Address (Recommended):</strong> The customer only sees the payment methods available for their shipping country. The transaction metadata is based on this same address.<br><br><strong>Validate by Billing Address:</strong> The customer sees all payment methods. The payment is blocked with an error if their final billing country is not compatible. The submitted metadata is always accurate.]]></tooltip>
@@ -36,7 +36,7 @@
                     <label>Payplug URLs generation</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Store</source_model>
                 </field>
-                <field id="custom_metadata" translate="label tooltip" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="custom_metadata" translate="label tooltip" type="select" sortOrder="60" showInDefault="1" showInWebsite="1">
                     <label>Custom Payplug metadata</label>
                     <source_model>Payplug\Payments\Model\Config\Source\CustomMetadata</source_model>
                     <tooltip><![CDATA[The metadata is added in addition to the existing Payplug metadata]]></tooltip>
@@ -79,26 +79,26 @@
             <group id="auth" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1">
                 <label>PayPlug Payments - Standard Auth</label>
                 <frontend_model>Payplug\Payments\Block\Adminhtml\Config\Login</frontend_model>
-                <field id="info" translate="label" type="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="info" translate="label" type="label" sortOrder="10" showInDefault="1" showInWebsite="1">
                     <frontend_model>Payplug\Payments\Block\Adminhtml\Config\Field\LegacyAuthInfo</frontend_model>
                     <label>Status</label>
                 </field>
-                <field id="email" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="email" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1">
                     <label>Email</label>
                     <validate>validate-email</validate>
                     <backend_model>Magento\Config\Model\Config\Backend\Email\Address</backend_model>
                     <config_path>payplug_payments/general/email</config_path>
                 </field>
-                <field id="pwd" translate="label" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="pwd" translate="label" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1">
                     <label>Password</label>
                     <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
                     <config_path>payplug_payments/general/pwd</config_path>
                 </field>
-                <field id="connect" translate="label" type="button" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="connect" translate="label" type="button" sortOrder="40" showInDefault="1" showInWebsite="1">
                     <label/>
                     <frontend_model>Payplug\Payments\Block\Adminhtml\Config\Field\LegacyLogin</frontend_model>
                 </field>
-                <field id="account_details" translate="label" type="button" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="account_details" translate="label" type="button" sortOrder="40" showInDefault="1" showInWebsite="1">
                     <label/>
                     <frontend_model>Payplug\Payments\Block\Adminhtml\Config\Field\Logout</frontend_model>
                 </field>
@@ -163,18 +163,18 @@
         <section id="payment" type="text" sortOrder="400" showInDefault="1" showInWebsite="1" showInStore="1">
             <group id="payplug_payments_standard" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - Standard</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="one_click" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="one_click" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>One-click payment</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="payment_action" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="payment_action" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Credit Card Payment Mode</label>
                     <source_model>Payplug\Payments\Model\Config\Source\AuthorizationType</source_model>
                     <comment><![CDATA[<span style="color:green;">Authorization & Capture</span> mean that the order is captured automatically as soon as it is authorized.</br><span style="color:blue;">Authorization only</span> mean that the order require your approval to be captured even after authorization.]]></comment>
@@ -187,7 +187,7 @@
                         <field id="payment_action">authorize</field>
                     </depends>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
@@ -195,32 +195,32 @@
                         <field id="payment_action">authorize_capture</field>
                     </depends>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                     <depends>
                         <field id="payment_action">authorize_capture</field>
                     </depends>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="110" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Magento\Payment\Model\Config\Source\Allspecificcountries</source_model>
                 </field>
-                <field id="specificcountry" translate="label" type="multiselect" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="specificcountry" translate="label" type="multiselect" sortOrder="120" showInDefault="1" showInWebsite="1">
                     <label>Payment from Specific Countries</label>
                     <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
                     <can_be_empty>1</can_be_empty>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -229,7 +229,7 @@
             <group id="payplug_payments_installment_plan" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - Payments by installments</label>
                 <frontend_model>Payplug\Payments\Block\Adminhtml\Config\InstallmentPlan</frontend_model>
-                <field id="active" translate="label comment" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label comment" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <comment><![CDATA[Allow customers to spread out payments over 2, 3 or 4 installments.]]></comment>
@@ -237,43 +237,43 @@
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="count" translate="label" type="radios" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="count" translate="label" type="radios" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Number of installments</label>
                     <source_model>Payplug\Payments\Model\Config\Source\InstallmentPlanCount</source_model>
                 </field>
-                <field id="threshold" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="threshold" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enable this option from</label>
                     <frontend_class>validate-number validate-number-range number-range-4-20000</frontend_class>
                     <comment>The amount must be between €4 and €20,000.</comment>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="50" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="60" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="70" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Magento\Payment\Model\Config\Source\Allspecificcountries</source_model>
                 </field>
-                <field id="specificcountry" translate="label" type="multiselect" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="specificcountry" translate="label" type="multiselect" sortOrder="80" showInDefault="1" showInWebsite="1">
                     <label>Payment from Specific Countries</label>
                     <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
                     <can_be_empty>1</can_be_empty>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="85" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="85" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -281,41 +281,41 @@
             </group>
             <group id="payplug_payments_ondemand" translate="label" type="text" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - On demand</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="110" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Magento\Payment\Model\Config\Source\Allspecificcountries</source_model>
                 </field>
-                <field id="specificcountry" translate="label" type="multiselect" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="specificcountry" translate="label" type="multiselect" sortOrder="120" showInDefault="1" showInWebsite="1">
                     <label>Payment from Specific Countries</label>
                     <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
                     <can_be_empty>1</can_be_empty>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -323,37 +323,37 @@
             </group>
             <group id="payplug_payments_oney" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - Oney</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="110" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Minimum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="115" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="115" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Maximum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -364,37 +364,37 @@
             </group>
             <group id="payplug_payments_oney_without_fees" translate="label" type="text" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - Oney Without Fees</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="110" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Minimum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="115" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="115" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Maximum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -405,46 +405,46 @@
             </group>
             <group id="payplug_payments_bancontact" translate="label" type="text" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - Bancontact</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Payplug\Payments\Model\Config\Source\AllowedCountries</source_model>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Minimum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Maximum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -453,25 +453,25 @@
             </group>
             <group id="payplug_payments_apple_pay" translate="label" type="text" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - Apple Pay</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="show_on_product" translate="label" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="show_on_product" translate="label" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Show on product page</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <depends>
                         <field id="active">1</field>
                     </depends>
                 </field>
-                <field id="show_on_cart" translate="label" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="show_on_cart" translate="label" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Show on cart page</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <depends>
                         <field id="active">1</field>
                     </depends>
                 </field>
-                <field id="show_on_checkout" translate="label" type="select" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="show_on_checkout" translate="label" type="select" sortOrder="3" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Show on checkout</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <depends>
@@ -481,24 +481,24 @@
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="110" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Magento\Payment\Model\Config\Source\Allspecificcountries</source_model>
                 </field>
-                <field id="specificcountry" translate="label" type="multiselect" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="specificcountry" translate="label" type="multiselect" sortOrder="120" showInDefault="1" showInWebsite="1">
                     <label>Payment from Specific Countries</label>
                     <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
                     <can_be_empty>1</can_be_empty>
@@ -527,7 +527,7 @@
                     <label>Placeholder city</label>
                     <comment><![CDATA[The placeholder city passed in the payment request before a billing address is selected by user]]></comment>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
@@ -538,7 +538,7 @@
                     <can_be_empty>1</can_be_empty>
                     <comment><![CDATA[By default, all shipping methods are enabled for Apple Pay. Select here only the methods you explicitly want to disable for Apple Pay.]]></comment>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="150" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -546,41 +546,41 @@
             </group>
             <group id="payplug_payments_amex" translate="label" type="text" sortOrder="8" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - American Express</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="allowspecific" translate="label" type="allowspecific" sortOrder="110" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Magento\Payment\Model\Config\Source\Allspecificcountries</source_model>
                 </field>
-                <field id="specificcountry" translate="label" type="multiselect" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="specificcountry" translate="label" type="multiselect" sortOrder="120" showInDefault="1" showInWebsite="1">
                     <label>Payment from Specific Countries</label>
                     <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
                     <can_be_empty>1</can_be_empty>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -588,46 +588,46 @@
             </group>
             <group id="payplug_payments_satispay" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - Satispay</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Payplug\Payments\Model\Config\Source\AllowedCountries</source_model>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Minimum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Maximum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -636,46 +636,46 @@
             </group>
             <group id="payplug_payments_ideal" translate="label" type="text" sortOrder="11" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - iDEAL</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Payplug\Payments\Model\Config\Source\AllowedCountries</source_model>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Minimum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Maximum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -684,46 +684,46 @@
             </group>
             <group id="payplug_payments_mybank" translate="label" type="text" sortOrder="12" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - MyBank</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Payplug\Payments\Model\Config\Source\AllowedCountries</source_model>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Minimum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Maximum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -732,46 +732,46 @@
             </group>
             <group id="payplug_payments_bizum" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - Bizum</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Payplug\Payments\Model\Config\Source\AllowedCountries</source_model>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Minimum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Maximum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -780,46 +780,46 @@
             </group>
             <group id="payplug_payments_wero" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - Wero</label>
-                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="90" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="100" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="110" showInDefault="1" showInWebsite="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Payplug\Payments\Model\Config\Source\AllowedCountries</source_model>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="135" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Minimum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="136" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Maximum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="140" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
@@ -828,46 +828,46 @@
             </group>
             <group id="payplug_payments_scalapay" translate="label" type="text" sortOrder="14" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>PayPlug Payments - Scalapay</label>
-                <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Title</label>
                 </field>
-                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="invoice_on_payment" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Invoice on payment validation</label>
                     <comment><![CDATA[By activating this option, only validated payments will create invoices.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="processing_order_status" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="processing_order_status" translate="label" type="select" sortOrder="40" showInDefault="1" canRestore="1">
                     <label>Processing order status</label>
                     <source_model>Magento\Sales\Model\Config\Source\Order\Status\Processing</source_model>
                 </field>
-                <field id="canceled_order_status" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                <field id="canceled_order_status" translate="label" type="select" sortOrder="50" showInDefault="1" canRestore="1">
                     <label>Canceled order status</label>
                     <source_model>Payplug\Payments\Model\Config\Source\Order\Status\Canceled</source_model>
                 </field>
-                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="min_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="60" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Minimum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="max_order_total" translate="label" type="Payplug\Payments\Block\Adminhtml\Config\Field\OrderTotal" sortOrder="70" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Maximum Order Total</label>
                     <validate>validate-number validate-zero-or-greater</validate>
                     <backend_model>Payplug\Payments\Model\Config\Backend\OrderTotal</backend_model>
                 </field>
-                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="allowspecific" translate="label comment" type="Payplug\Payments\Block\Adminhtml\Config\Field\AllowedCountriesSelect" sortOrder="80" showInDefault="1" showInWebsite="1">
                     <label>Payment from Applicable Countries</label>
                     <source_model>Payplug\Payments\Model\Config\Source\AllowedCountries</source_model>
                 </field>
-                <field id="default_country" translate="label comment" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="default_country" translate="label comment" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Default Country</label>
                     <source_model>Payplug\Payments\Model\Config\Source\DefaultCountry</source_model>
                     <comment><![CDATA[The default country passed in the payment request if the customer doesn't fill in a country with a country code listed in the ISO 3166-1 standard]]></comment>
                 </field>
-                <field id="sort_order" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                <field id="sort_order" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
