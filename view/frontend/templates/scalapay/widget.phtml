@@ -1,0 +1,49 @@
+<?php
+/**
+ * Payplug - https://www.payplug.com/
+ * Copyright © Payplug. All rights reserved.
+ * See LICENSE for license details.
+ */
+
+declare(strict_types=1);
+
+use Magento\Catalog\Block\Product\View as ProductView;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\View\Helper\SecureHtmlRenderer;
+use Payplug\Payments\ViewModel\Scalapay as ScalapayViewModel;
+
+/**
+ * @var Escaper $escaper
+ * @var Template $block
+ * @var SecureHtmlRenderer $secureRenderer
+ * @var ScalapayViewModel $scalapayViewModel
+ */
+$scalapayViewModel = $block->getData('scalapay_view_model');
+
+if (!$scalapayViewModel instanceof ScalapayViewModel) {
+    return;
+}
+
+$amount = $block instanceof ProductView
+    ? $scalapayViewModel->getProductAmount($block->getProduct())
+    : $scalapayViewModel->getCartAmount();
+$attributes = $scalapayViewModel->getWidgetAttributes((string) $block->getData('page'), $amount);
+
+if (empty($attributes)) {
+    return;
+}
+?>
+<div class="payplug-scalapay-widget">
+    <scalapay-widget
+        <?php foreach ($attributes as $name => $value): ?>
+            <?= $escaper->escapeHtmlAttr($name) ?>="<?= $escaper->escapeHtmlAttr($value) ?>"
+        <?php endforeach; ?>
+    ></scalapay-widget>
+</div>
+<?= /* @noEscape */ $secureRenderer->renderTag(
+    'script',
+    ['type' => 'module', 'src' => $escaper->escapeUrl($scalapayViewModel->getScriptUrl())],
+    '',
+    false
+); ?>
