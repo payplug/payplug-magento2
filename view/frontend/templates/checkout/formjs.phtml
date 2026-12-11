@@ -26,6 +26,7 @@ $urlProvider = $block->getData('urlProviderViewModel');
 <?php endif; ?>
 <?php $scriptContent = <<<JS
 window.PAYPLUG_DOMAIN = '{$escaper->escapeJs($urlProvider->getPayplugSecureUrl())}';
+window.PAYPLUG_ROUTES = {$urlProvider->getRoutesJson()};
 require.config({
     paths: {
         payplugIntegrated: '{$escaper->escapeJs($urlProvider->getPayplugIntegratedPaymentJsUrl())}',
