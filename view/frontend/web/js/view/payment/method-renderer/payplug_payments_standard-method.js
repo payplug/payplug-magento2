@@ -357,12 +357,25 @@ define([
                     action: response.url
                 });
 
+                const decode = value => {
+                    try {
+                        return decodeURIComponent(value);
+                    } catch (e) {
+                        return value;
+                    }
+                };
+
                 response.url_post_params.split('&').forEach(pair => {
-                    const [key, value] = pair.split('=');
+                    const separator = pair.indexOf('=');
+
+                    if (separator < 1) {
+                        return;
+                    }
+
                     $('<input>', {
                         type: 'hidden',
-                        name: decodeURIComponent(key),
-                        value: decodeURIComponent(value || '')
+                        name: decode(pair.slice(0, separator)),
+                        value: decode(pair.slice(separator + 1))
                     }).appendTo(redirectForm);
                 });
 
