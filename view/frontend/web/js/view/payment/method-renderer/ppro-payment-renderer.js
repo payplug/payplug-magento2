@@ -123,7 +123,7 @@ define([
 
             try {
                 $.ajax({
-                    url: url.build('payplug_payments/apm/isAvailable'),
+                    url: url.build(window.PAYPLUG_ROUTES.apmIsAvailable),
                     type: 'POST',
                     data: {
                         'billingCountry': quote.billingAddress() ? quote.billingAddress().countryId : null,

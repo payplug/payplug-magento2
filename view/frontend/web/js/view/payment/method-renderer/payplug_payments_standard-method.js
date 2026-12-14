@@ -32,9 +32,9 @@ define([
             template: 'Payplug_Payments/payment/payplug_payments_standard',
             tracks: { cards: true }
         },
-        paymentReturn: 'payplug_payments/payment/paymentReturn',
-        checkPayment: 'payplug_payments/payment/checkPayment',
-        standard: 'payplug_payments/payment/standard',
+        paymentReturn: window.PAYPLUG_ROUTES.paymentReturn,
+        checkPayment: window.PAYPLUG_ROUTES.checkPayment,
+        standard: window.PAYPLUG_ROUTES.paymentStandard,
         redirectAfterPlaceOrder: false,
         cards: [],
         isIntegratedPayment:  ko.observable(false),

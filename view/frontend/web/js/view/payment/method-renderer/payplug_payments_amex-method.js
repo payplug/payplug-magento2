@@ -121,7 +121,7 @@ define([
 
             try {
                 $.ajax({
-                    url: url.build('payplug_payments/amex/isAvailable'),
+                    url: url.build(window.PAYPLUG_ROUTES.amexIsAvailable),
                     type: 'POST',
                     data: {}
                 }).done(function (response) {

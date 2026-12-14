@@ -14,9 +14,9 @@ define(
         'use strict';
 
         return {
-            redirectUrl: 'payplug_payments/payment/standard',
-            cancelUrl: 'payplug_payments/payment/cancel',
-            returnUrl: 'payplug_payments/payment/paymentReturn',
+            redirectUrl: window.PAYPLUG_ROUTES.paymentStandard,
+            cancelUrl: window.PAYPLUG_ROUTES.paymentCancel,
+            returnUrl: window.PAYPLUG_ROUTES.paymentReturn,
 
             initialize: function(context) {
                 var closeIframe = payplug.Form._closeIframe;

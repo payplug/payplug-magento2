@@ -13,11 +13,11 @@ define([
 ], function ($, url, messageList, $t, customerData) {
     'use strict';
 
-    const allowedShippingMethods = 'payplug_payments/applePay/GetAvailablesShippingMethods',
-          createMockOrder = 'payplug_payments/applePay/createMockOrder',
-          updateCartOrder = 'payplug_payments/applePay/updateCartOrder',
-          cancelUrl = 'payplug_payments/applePay/cancelFromButton',
-          returnUrl = 'payplug_payments/payment/paymentReturn';
+    const allowedShippingMethods = window.PAYPLUG_ROUTES.applePayShippingMethods,
+          createMockOrder = window.PAYPLUG_ROUTES.applePayCreateMockOrder,
+          updateCartOrder = window.PAYPLUG_ROUTES.applePayUpdateCartOrder,
+          cancelUrl = window.PAYPLUG_ROUTES.applePayCancelFromButton,
+          returnUrl = window.PAYPLUG_ROUTES.paymentReturn;
 
     const payplugApplePay = {
         applePaySession: null,
