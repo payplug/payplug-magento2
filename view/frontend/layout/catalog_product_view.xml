@@ -16,6 +16,12 @@
                     </arguments>
                 </block>
             </block>
+            <block class="Magento\Catalog\Block\Product\View" name="payplug-payments-product-scalapay-widget" after="payplug-payments-product-oney-wrapper" template="Payplug_Payments::scalapay/widget.phtml">
+                <arguments>
+                    <argument name="page" xsi:type="string">product</argument>
+                    <argument name="scalapay_view_model" xsi:type="object">Payplug\Payments\ViewModel\Scalapay</argument>
+                </arguments>
+            </block>
         </referenceContainer>
     </body>
 </page>

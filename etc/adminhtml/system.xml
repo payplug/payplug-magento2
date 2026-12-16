@@ -71,6 +71,7 @@
                 <field id="scalapay_countries"/>
                 <field id="scalapay_min_amounts"/>
                 <field id="scalapay_max_amounts"/>
+                <field id="scalapay_merchant_token"/>
                 <field id="can_use_mybank"/>
                 <field id="can_use_bizum"/>
                 <field id="can_use_wero"/>
@@ -870,6 +871,33 @@
                 <field id="sort_order" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
+                </field>
+                <field id="widget_product_enabled" translate="label" type="select" sortOrder="31" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Display the Scalapay widget on the product page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="widget_product_amount_selector" translate="label comment" type="text" sortOrder="32" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Price location on the product page</label>
+                    <comment><![CDATA[CSS selector of the element displaying the product price, read by the Scalapay widget. Adapt it to your theme.]]></comment>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="widget_cart_enabled" translate="label" type="select" sortOrder="33" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Display the Scalapay widget on the cart page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="widget_cart_amount_selector" translate="label comment" type="text" sortOrder="34" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Price location on the cart page</label>
+                    <comment><![CDATA[CSS selector of the element displaying the cart grand total, read by the Scalapay widget. Adapt it to your theme.]]></comment>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="widget_checkout_enabled" translate="label" type="select" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Display the Scalapay widget on the checkout</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="widget_checkout_amount_selector" translate="label comment" type="text" sortOrder="36" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Price location on the checkout</label>
+                    <comment><![CDATA[CSS selector of the element displaying the order grand total, read by the Scalapay widget. Adapt it to your theme.]]></comment>
+                    <validate>required-entry</validate>
                 </field>
                 <field id="model"/>
                 <field id="specificcountry"/>

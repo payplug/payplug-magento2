@@ -544,6 +544,7 @@ class Config
             'payplug_payments/general/can_use_oney',
             'payplug_payments/general/oney_merchant_guid',
             'payplug_payments/general/oney_business_codes',
+            'payplug_payments/general/scalapay_merchant_token',
             'payplug_payments/general/account_last_update',
             'payplug_payments/general/merchand_country',
             'payplug_payments/general/payment_page_backup',
