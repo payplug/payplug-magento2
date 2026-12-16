@@ -5,6 +5,66 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.10.0](https://github.com/payplug/payplug-magento2/releases/tag/v4.10.0) - 2026-12-16
+
+### ⚠ NOTICE
+
+#### Supported Magento versions
+
+This notice applies only to stores running Magento 2.4.1, 2.4.2 or 2.4.3.
+
+**Impact:**  
+The module now requires Adobe Commerce / Magento Open Source 2.4.4 to 2.4.9.
+Composer will not install this version on Magento 2.4.1 to 2.4.3: upgrade Magento first, or stay on 4.9.0.
+
+#### Scalapay widget
+
+This notice applies only to the SCALAPAY payment method.
+
+**Impact:**  
+A new Scalapay widget can be displayed on the product page, the cart and the checkout. It is disabled by default.
+
+To display it:
+
+- Click **Update account information** in Stores > Configuration > Sales > Payplug Payments > General configuration,
+  on each website with a Payplug account: until then, the widget is not displayed.
+- Enable it per page in Stores > Configuration > Sales > Payplug Payments > PayPlug Payments - Scalapay, and adapt
+  the price location (CSS selector) to your theme if needed.
+
+### Features
+
+- Handle `refused_by_oney` payment failure code as aborted payment (MAG-845)
+- Fix payment failure check during authorization handling (MAG-839)
+- Allow restoring default values for all PayPlug payment settings (MAG-848)
+- Update translations and admin config metadata (MAG-809)
+- Align supported Magento versions (2.4.4 – 2.4.9) in README and composer.json (MAG-847)
+- Remove redundant showInStore/showInWebsite="0" from system.xml (MAG-851)
+- Extract saved cards retrieval into dedicated service (MAG-817)
+- Make Hosted Fields 3DS redirection more reliable (MAG-820)
+- Expose frontend route paths through UrlProvider ViewModel (MAG-794)
+- Add Scalapay widget (MAG-774)
+
+**[View diff](https://github.com/payplug/payplug-magento2/compare/v4.9.0...v4.10.0)**
+
+### Added
+
+- Allow restoring default values for all PayPlug payment settings (MAG-848) [#10b7c9f5](https://github.com/payplug/payplug-magento2/commit/10b7c9f57d59fe309e98c0c4e94b2326aaba344a)
+- Add Scalapay widget (MAG-774) [#992ecb9e](https://github.com/payplug/payplug-magento2/commit/992ecb9e4bd703d20776946b5ee99837a81e09f0)
+
+### Fixed
+
+- Handle `refused_by_oney` payment failure code as aborted payment (MAG-845) [#87afa6e2](https://github.com/payplug/payplug-magento2/commit/87afa6e20c0d312eff04737a6a1c8057f2fe7770)
+- Fix payment failure check during authorization handling (MAG-839) [#dfc4fa4a](https://github.com/payplug/payplug-magento2/commit/dfc4fa4a5214d85ebf297bff37b59243c4455bfd)
+- Make Hosted Fields 3DS redirection more reliable (MAG-820) [#21ffb684](https://github.com/payplug/payplug-magento2/commit/21ffb684ba7401f0f7cd69e417c650cebc95e2e0)
+
+### Changed
+
+- Update translations and admin config metadata (MAG-809) [#c84a7d01](https://github.com/payplug/payplug-magento2/commit/c84a7d018289dcd220e91fdeb1442affab719e0f)
+- Align supported Magento versions (2.4.4 – 2.4.9) in README and composer.json (MAG-847) [#96b19ec8](https://github.com/payplug/payplug-magento2/commit/96b19ec8ab79ca4362c7064ac7220c31e83ccbb0)
+- Remove redundant showInStore/showInWebsite="0" from system.xml (MAG-851) [#bf4336e2](https://github.com/payplug/payplug-magento2/commit/bf4336e20a5a6e48f876bca2bac2b3d23b1788af)
+- Extract saved cards retrieval into dedicated service (MAG-817) [#ff46c7a2](https://github.com/payplug/payplug-magento2/commit/ff46c7a2b4852acd90d070c5b2460d718344b8d5)
+- Expose frontend route paths through UrlProvider ViewModel (MAG-794) [#1d60a5cb](https://github.com/payplug/payplug-magento2/commit/1d60a5cbfb69837b3a3e10eec524cd526ca1bf1d)
+
 ## [4.9.0](https://github.com/payplug/payplug-magento2/releases/tag/v4.9.0) - 2026-11-25
 
 ### ⚠ NOTICE
