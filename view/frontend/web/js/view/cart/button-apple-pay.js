@@ -53,7 +53,7 @@ define([
 
             payplugApplePay.applePaySession.oncancel = () => {
                 this.isDisabled(false);
-                payplugApplePay._cancelPayplugPayment();
+                payplugApplePay._cancelPayplugPayment(true);
             };
         },
 

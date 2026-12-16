@@ -124,9 +124,11 @@ class Cancel extends AbstractPayment
         $this->checkoutSession->restoreQuote();
         $this->invalidateCustomerSectionData->execute();
 
+        $isCanceledByCustomer = (bool)$this->request->getParam('is_canceled_by_customer');
+
         $failureMessage = $this->_request->getParam(
             'failure_message',
-            __('The transaction was aborted and your card has not been charged')
+            $this->getAbortedTransactionMessage($orderPaymentMethod, $isCanceledByCustomer)
         );
 
         $this->messageManager->addErrorMessage($failureMessage);

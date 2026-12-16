@@ -114,7 +114,7 @@ class PaymentReturn extends AbstractPayment
                  * So Payplug Redirect to PaymentReturn by default
                  * Here is a workaround to forward to Cancel action
                  */
-                $this->_forward('cancel');
+                $this->_forward('cancel', null, null, ['is_canceled_by_customer' => true]);
                 return $this->getResponse();
             }
 
@@ -210,9 +210,11 @@ class PaymentReturn extends AbstractPayment
         $this->checkoutSession->restoreQuote();
         $this->invalidateCustomerSectionData->execute();
 
+        $orderPaymentMethod = $order->getPayment()?->getMethod();
+
         $failureMessage = $this->_request->getParam(
             'failure_message',
-            (string)__('The transaction was aborted and your card has not been charged')
+            (string)$this->getAbortedTransactionMessage($orderPaymentMethod)
         );
 
         if (!empty($failureMessage)) {

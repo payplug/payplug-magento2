@@ -311,7 +311,7 @@ define([
                 }
             };
             this.session.oncancel = event => {
-                self.cancelPayplugPayment();
+                self.cancelPayplugPayment(true);
             };
             this.session.begin();
         },
@@ -320,10 +320,17 @@ define([
          * Call payment cancellation URL, then close ApplePaySession
          *
          * @private
+         * @param {Boolean} isCanceledByCustomer
          * @returns {void}
          */
-        cancelPayplugPayment: function () {
-            window.location.replace(url.build(this.cancelUrl) + '?form_key=' + $.cookie('form_key'));
+        cancelPayplugPayment: function (isCanceledByCustomer = false) {
+            let cancelUrl = url.build(this.cancelUrl) + '?form_key=' + $.cookie('form_key');
+
+            if (isCanceledByCustomer === true) {
+                cancelUrl += '&is_canceled_by_customer=1';
+            }
+
+            window.location.replace(cancelUrl);
         }
     });
 });

@@ -14,10 +14,13 @@ use Magento\Framework\App\Action\Action;
 use Magento\Framework\App\Action\Context;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\Phrase;
 use Magento\Quote\Api\Data\CartInterface;
 use Magento\Quote\Model\Quote;
 use Magento\Sales\Model\OrderFactory;
 use Payplug\Payments\Gateway\Config\ApplePay as ApplePayConfig;
+use Payplug\Payments\Gateway\Config\Bizum as BizumConfig;
+use Payplug\Payments\Gateway\Config\Ideal as IdealConfig;
 use Payplug\Payments\Gateway\Config\Mybank as MybankConfig;
 use Payplug\Payments\Gateway\Config\Satispay as SatispayConfig;
 use Payplug\Payments\Gateway\Config\Scalapay as ScalapayConfig;
@@ -33,6 +36,14 @@ abstract class AbstractPayment extends Action
         ScalapayConfig::METHOD_CODE,
         SatispayConfig::METHOD_CODE,
         ApplePayConfig::METHOD_CODE
+    ];
+
+    public const BANK_ACCOUNT_PAYMENT_METHODS = [
+        WeroConfig::METHOD_CODE,
+        IdealConfig::METHOD_CODE,
+        MybankConfig::METHOD_CODE,
+        BizumConfig::METHOD_CODE,
+        SatispayConfig::METHOD_CODE
     ];
 
     /**
@@ -81,5 +92,27 @@ abstract class AbstractPayment extends Action
     protected function isMethodSupportingCancelFailureCode(string $paymentMethod): bool
     {
         return !in_array($paymentMethod, self::PAYMENT_METHODS_WITH_NO_CANCEL_FAILURE_SUPPORT);
+    }
+
+    /**
+     * Get the default message displayed when the transaction is aborted
+     *
+     * @param string|null $paymentMethod
+     * @param bool $isCanceledByCustomer
+     * @return Phrase
+     */
+    protected function getAbortedTransactionMessage(?string $paymentMethod, bool $isCanceledByCustomer = false): Phrase
+    {
+        $isBankAccountPayment = in_array($paymentMethod, self::BANK_ACCOUNT_PAYMENT_METHODS, true);
+
+        if ($isCanceledByCustomer === true) {
+            return $isBankAccountPayment
+                ? __('You canceled the transaction and your account has not been debited')
+                : __('You canceled the transaction and your card has not been charged');
+        }
+
+        return $isBankAccountPayment
+            ? __('The transaction was aborted and your account has not been debited')
+            : __('The transaction was aborted and your card has not been charged');
     }
 }

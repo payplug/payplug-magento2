@@ -380,7 +380,7 @@ define([
          */
         _bindPaymentCancel: function () {
             this.applePaySession.oncancel = () => {
-                this._cancelPayplugPayment();
+                this._cancelPayplugPayment(true);
             };
         },
 
@@ -478,9 +478,10 @@ define([
          * Call payment cancellation URL, then close ApplePaySession
          *
          * @private
+         * @param {Boolean} isCanceledByCustomer
          * @returns {void}
          */
-        _cancelPayplugPayment: function () {
+        _cancelPayplugPayment: function (isCanceledByCustomer = false) {
             const self = this;
 
             if (this.maskedQuoteId) {
@@ -492,7 +493,11 @@ define([
                 });
             }
 
-            messageList.addErrorMessage({ message: $t('The transaction was aborted and your card has not been charged') });
+            messageList.addErrorMessage({
+                message: isCanceledByCustomer
+                    ? $t('You canceled the transaction and your card has not been charged')
+                    : $t('The transaction was aborted and your card has not been charged')
+            });
         }
     };
 

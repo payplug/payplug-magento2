@@ -311,7 +311,7 @@ abstract class AbstractBuilder extends AbstractHelper
             'notification_url' => $this->getNotificationUrl($storeId),
             'hosted_payment' => [
                 'return_url' => $this->getReturnUrl($storeId, $maskedQuoteId),
-                'cancel_url' => $this->getCancelUrl($storeId, $maskedQuoteId)
+                'cancel_url' => $this->getCancelUrl($storeId, $maskedQuoteId, true)
             ]
         ];
     }
@@ -367,10 +367,11 @@ abstract class AbstractBuilder extends AbstractHelper
      *
      * @param int $storeId
      * @param string $maskedQuoteId
+     * @param bool $isCanceledByCustomer
      * @return string
      * @throws LocalizedException
      */
-    protected function getCancelUrl(int $storeId, string $maskedQuoteId): string
+    protected function getCancelUrl(int $storeId, string $maskedQuoteId, bool $isCanceledByCustomer = false): string
     {
         $scopeIdForUrlBuilder = $this->getUrlBuilderScopeId($storeId);
         $typeForUrlBuilder = $this->getUrlBuilderType($storeId);
@@ -383,6 +384,7 @@ abstract class AbstractBuilder extends AbstractHelper
             '_nosid' => true,
             'form_key' => $this->formKey->getFormKey() ?: '',
             'afterCancelUrl' => $this->placeOrderExtraParamsRegistry->getEncodedCustomAfterCancelUrl(),
+            'is_canceled_by_customer' => $isCanceledByCustomer,
         ]);
     }
 
